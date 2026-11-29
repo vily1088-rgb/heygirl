@@ -148,7 +148,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <span class="kick"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in Toronto</span>
   <h1>Hey girl, your next best friend <em>lives nearby.</em></h1>
   <p class="lead">Hey Girl is a map-first way for women to meet friends in their own neighbourhood. Find someone a short walk away who loves the same things you do, then grab a coffee, a walk or a Pilates class together.</p>
-  <div class="btns"><a class="btn cta" href="#">Join the Toronto waitlist</a><a class="btn ghost demo" href="#">Try the demo</a></div>
+  <div class="btns"><a class="btn cta" href="#">Join the Toronto waitlist</a><!-- Demo button hidden for now: <a class="btn ghost demo" href="#">Try the demo</a> --></div>
   <p class="small"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>For women 18+. Free to join. Your exact location is never shown.</p>
  </div>
  <div class="stage" aria-label="Preview of the Hey Girl map">
@@ -221,7 +221,7 @@ const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';
 const formReady=!FORM_URL.includes('REPLACE_ME');
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
 document.querySelectorAll('a.cta').forEach(a=>{a.href=formReady?FORM_URL:'#';if(formReady){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();toast('The waitlist form opens very soon.')})});
-document.querySelectorAll('a.demo').forEach(a=>{a.href=DEMO_URL;a.target='_blank';a.rel='noopener'});
+// Demo link intentionally inactive while the demo button is hidden.
 
 const BG=['#FBDDE7','#F1DCCB','#E5DDF0','#D6E3EA','#F2E6C7','#EBD8D1'],SKIN=['#F3D3B8','#E7B996','#C98E66','#A86C46','#7A4A2E','#5A3622'],HAIR=['#2B1E17','#4A3022','#7A5236','#B98A55','#1D1A19','#8C3B2A'],SHIRT=['#E8679A','#C98C6B','#5B6F8C','#F2B450','#9A6FB0','#B42A6C'];
 function av([b,s,h,t],st){const H=HAIR[h],S=SKIN[s],c=(p,r)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join('');const back={long:`<path d="M18.5 31C17 15 26 10.5 32 10.5S47 15 45.5 31L48 52H16Z" fill="${H}"/>`,wavy:`<path d="M18 30C16 14 26 10.5 32 10.5S48 14 46 30c2 6 0 12 3 20H15c3-8 1-14 3-20Z" fill="${H}"/>`,bob:`<path d="M19 31C18 16 26 11 32 11s14 5 13 20l1 9H18Z" fill="${H}"/>`,bun:`<circle cx="32" cy="11.5" r="6.5" fill="${H}"/>`,curly:c([[20,24],[22,16],[28,11.5],[36,11.5],[42,16],[44,24],[45.5,32],[18.5,32],[20,39],[44,39]],6.8),pixie:''}[st];const front=st==='curly'?c([[25,18],[32,15.5],[39,18]],5.4):`<path d="M20.5 29C20 17.5 26 13.5 32 13.5s12.5 4 11.5 15.5c-2.5-5.5-6.5-8.5-11-9-4.5 1.5-9 4-12 9Z" fill="${H}"/>`;return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${BG[b]}"/>${back}<path d="M11 66c1.5-11.5 9.5-17 21-17s19.5 5.5 21 17Z" fill="${SHIRT[t]}"/><path d="M28 39h8v9.5c-1.2 1.8-6.8 1.8-8 0Z" fill="${S}"/><ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${S}"/>${front}</svg>`}

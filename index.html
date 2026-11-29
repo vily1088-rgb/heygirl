@@ -37,6 +37,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
 .hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
 .hdr.sc{border-color:var(--line)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
@@ -45,11 +46,13 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
 .nav a.t{text-decoration:none;color:var(--muted)}.nav a.t:hover{color:var(--ink)}
 @media(max-width:760px){.nav a.t{display:none}}
+/* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--mag);color:var(--on-mag);font-weight:700;font-size:16px;text-decoration:none;border:0;white-space:nowrap;box-shadow:0 8px 22px color-mix(in srgb,var(--mag) 32%,transparent);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+/* hero */
 .hero{padding:clamp(32px,6vw,72px) 0 clamp(48px,7vw,96px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
 .kick{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--soft-ink);font-weight:700;font-size:14px;margin-bottom:20px}
@@ -59,6 +62,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .small{font-size:14px;color:var(--muted);margin-top:16px;display:flex;gap:8px;align-items:center}
 .small svg.i{width:18px;height:18px;color:var(--mag)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:2}}
+/* phone */
 .stage{position:relative;display:grid;place-items:center;min-height:560px;padding-bottom:28px}
 .blob{position:absolute;inset:6% 4%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--pink) 55%,transparent),transparent 60%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--mag) 35%,transparent),transparent 62%)}
 .phone{position:relative;width:min(300px,78vw);aspect-ratio:9/19;border-radius:44px;background:#2A1621;padding:11px;box-shadow:0 30px 70px rgb(120 30 70/.28),inset 0 0 0 2px #4a2a3a}
@@ -88,6 +92,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .bubble.b{right:-6%;top:46%;border-bottom-right-radius:6px;background:var(--mag);color:var(--on-mag)}
 @media(max-width:480px){.bubble.a{left:0}.bubble.b{right:0}}
 .demo-note{position:absolute;bottom:-14px;font-size:13px;color:var(--muted)}
+/* sections */
 section.band{padding:clamp(56px,8vw,104px) 0}
 .alt{background:var(--card)}
 .sh{max-width:680px;margin-bottom:clamp(28px,4vw,48px)}
@@ -209,8 +214,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 {
 /* ===== EDIT THESE TWO LINKS ===== */
-const FORM_URL='https://forms.gle/REPLACE_ME';
-const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';
+const FORM_URL='https://forms.gle/i2PhA2Znr95F58rZ8';                       // your Google Form share link
+const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';   // the clickable prototype
 
 const formReady=!FORM_URL.includes('REPLACE_ME');
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
@@ -225,6 +230,7 @@ function av([b,s,h,t],st){const H=HAIR[h],S=SKIN[s],c=(p,r)=>p.map(([x,y])=>`<ci
  return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${BG[b]}"/>${back}<path d="M11 66c1.5-11.5 9.5-17 21-17s19.5 5.5 21 17Z" fill="${SHIRT[t]}"/><path d="M28 39h8v9.5c-1.2 1.8-6.8 1.8-8 0Z" fill="${S}"/><ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${S}"/>${front}</svg>`}
 const PEOPLE=[[[0,1,1,1],'wavy'],[[2,0,4,2],'bob'],[[1,2,0,3],'long'],[[5,2,0,5],'wavy'],[[3,0,3,0],'bun'],[[5,4,0,0],'curly'],[[4,1,3,4],'long'],[[0,3,0,1],'pixie']];
 
+/* little illustrated map, km units, fictional */
 let w='<rect x="-10" y="-10" width="20" height="20" fill="var(--land)"/>';
 [[1.6,1.2,.7,1.4],[-1.8,-1.4,.6,.45],[-1.2,1.9,.55,.4],[2,-2.2,.4,.35]].forEach(([x,y,a,b])=>w+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="var(--park)"/>`);
 w+='<path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--park)" stroke-width=".55"/><path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--water)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';

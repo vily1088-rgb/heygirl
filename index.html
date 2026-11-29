@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF4F7">
 <title>Hey Girl — Toronto waitlist</title>
 <meta name="description" content="Hey Girl helps women in Toronto meet friends who live nearby. Join the waitlist.">
 <meta property="og:title" content="Hey Girl — your next best friend lives nearby">
@@ -17,15 +19,14 @@
    PICTURE: a phone showing the Hey Girl map, with pins of nearby women
    COLOUR and TYPE: blush ground, magenta accent, deep plum text; Plus Jakarta Sans
    LAYOUT: hero (copy + phone), how it works, features, privacy, FAQ, final CTA */
-:root{color-scheme:light dark;
---bg:light-dark(#FFF4F7,#1A1016);--card:light-dark(#FFFFFF,#25161F);--card2:light-dark(#FFF0F5,#2D1B26);
---ink:light-dark(#2E1A26,#F8EAF1);--muted:light-dark(#7C6271,#C4A8B7);--line:light-dark(#F6D8E4,#3B2533);
---pink:light-dark(#F07AAA,#F48FB8);--soft:light-dark(#FFE0EC,#3B1C2D);--soft-ink:light-dark(#A8175A,#FFB6D2);
---mag:light-dark(#D81B72,#FF6EAA);--on-mag:light-dark(#FFFFFF,#2A0D1B);
---land:light-dark(#FCEFEC,#1F151A);--park:light-dark(#DDF0DA,#1E2B22);--water:light-dark(#D4E9F3,#152532);
---road:light-dark(#FFFFFF,#2F2129);--road2:light-dark(#FAE8E8,#271B21);--hwy:light-dark(#FFD9B8,#4A3127);
+:root{color-scheme:light;
+--bg:#FFF4F7;--card:#FFFFFF;--card2:#FFF0F5;
+--ink:#2E1A26;--muted:#7C6271;--line:#F6D8E4;
+--pink:#F07AAA;--soft:#FFE0EC;--soft-ink:#A8175A;
+--mag:#D81B72;--on-mag:#FFFFFF;
+--land:#FCEFEC;--park:#DDF0DA;--water:#D4E9F3;
+--road:#FFFFFF;--road2:#FAE8E8;--hwy:#FFD9B8;
 --shadow:0 1px 2px rgb(140 40 90/.07),0 14px 40px rgb(140 40 90/.12)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
@@ -214,35 +215,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <script>
 {
 /* ===== EDIT THESE TWO LINKS ===== */
-const FORM_URL='https://forms.gle/i2PhA2Znr95F58rZ8';                       // your Google Form share link
-const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';   // the clickable prototype
+const FORM_URL='https://forms.gle/i2PhA2Znr95F58rZ8';
+const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';
 
 const formReady=!FORM_URL.includes('REPLACE_ME');
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
 document.querySelectorAll('a.cta').forEach(a=>{a.href=formReady?FORM_URL:'#';if(formReady){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();toast('The waitlist form opens very soon.')})});
 document.querySelectorAll('a.demo').forEach(a=>{a.href=DEMO_URL;a.target='_blank';a.rel='noopener'});
 
-const BG=['#FBDDE7','#F1DCCB','#E5DDF0','#D6E3EA','#F2E6C7','#EBD8D1'],SKIN=['#F3D3B8','#E7B996','#C98E66','#A86C46','#7A4A2E','#5A3622'],
- HAIR=['#2B1E17','#4A3022','#7A5236','#B98A55','#1D1A19','#8C3B2A'],SHIRT=['#E8679A','#C98C6B','#5B6F8C','#F2B450','#9A6FB0','#B42A6C'];
-function av([b,s,h,t],st){const H=HAIR[h],S=SKIN[s],c=(p,r)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join('');
- const back={long:`<path d="M18.5 31C17 15 26 10.5 32 10.5S47 15 45.5 31L48 52H16Z" fill="${H}"/>`,wavy:`<path d="M18 30C16 14 26 10.5 32 10.5S48 14 46 30c2 6 0 12 3 20H15c3-8 1-14 3-20Z" fill="${H}"/>`,bob:`<path d="M19 31C18 16 26 11 32 11s14 5 13 20l1 9H18Z" fill="${H}"/>`,bun:`<circle cx="32" cy="11.5" r="6.5" fill="${H}"/>`,curly:c([[20,24],[22,16],[28,11.5],[36,11.5],[42,16],[44,24],[45.5,32],[18.5,32],[20,39],[44,39]],6.8),pixie:''}[st];
- const front=st==='curly'?c([[25,18],[32,15.5],[39,18]],5.4):`<path d="M20.5 29C20 17.5 26 13.5 32 13.5s12.5 4 11.5 15.5c-2.5-5.5-6.5-8.5-11-9-4.5 1.5-9 4-12 9Z" fill="${H}"/>`;
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${BG[b]}"/>${back}<path d="M11 66c1.5-11.5 9.5-17 21-17s19.5 5.5 21 17Z" fill="${SHIRT[t]}"/><path d="M28 39h8v9.5c-1.2 1.8-6.8 1.8-8 0Z" fill="${S}"/><ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${S}"/>${front}</svg>`}
+const BG=['#FBDDE7','#F1DCCB','#E5DDF0','#D6E3EA','#F2E6C7','#EBD8D1'],SKIN=['#F3D3B8','#E7B996','#C98E66','#A86C46','#7A4A2E','#5A3622'],HAIR=['#2B1E17','#4A3022','#7A5236','#B98A55','#1D1A19','#8C3B2A'],SHIRT=['#E8679A','#C98C6B','#5B6F8C','#F2B450','#9A6FB0','#B42A6C'];
+function av([b,s,h,t],st){const H=HAIR[h],S=SKIN[s],c=(p,r)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join('');const back={long:`<path d="M18.5 31C17 15 26 10.5 32 10.5S47 15 45.5 31L48 52H16Z" fill="${H}"/>`,wavy:`<path d="M18 30C16 14 26 10.5 32 10.5S48 14 46 30c2 6 0 12 3 20H15c3-8 1-14 3-20Z" fill="${H}"/>`,bob:`<path d="M19 31C18 16 26 11 32 11s14 5 13 20l1 9H18Z" fill="${H}"/>`,bun:`<circle cx="32" cy="11.5" r="6.5" fill="${H}"/>`,curly:c([[20,24],[22,16],[28,11.5],[36,11.5],[42,16],[44,24],[45.5,32],[18.5,32],[20,39],[44,39]],6.8),pixie:''}[st];const front=st==='curly'?c([[25,18],[32,15.5],[39,18]],5.4):`<path d="M20.5 29C20 17.5 26 13.5 32 13.5s12.5 4 11.5 15.5c-2.5-5.5-6.5-8.5-11-9-4.5 1.5-9 4-12 9Z" fill="${H}"/>`;return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${BG[b]}"/>${back}<path d="M11 66c1.5-11.5 9.5-17 21-17s19.5 5.5 21 17Z" fill="${SHIRT[t]}"/><path d="M28 39h8v9.5c-1.2 1.8-6.8 1.8-8 0Z" fill="${S}"/><ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${S}"/>${front}</svg>`}
 const PEOPLE=[[[0,1,1,1],'wavy'],[[2,0,4,2],'bob'],[[1,2,0,3],'long'],[[5,2,0,5],'wavy'],[[3,0,3,0],'bun'],[[5,4,0,0],'curly'],[[4,1,3,4],'long'],[[0,3,0,1],'pixie']];
 
 /* little illustrated map, km units, fictional */
-let w='<rect x="-10" y="-10" width="20" height="20" fill="var(--land)"/>';
-[[1.6,1.2,.7,1.4],[-1.8,-1.4,.6,.45],[-1.2,1.9,.55,.4],[2,-2.2,.4,.35]].forEach(([x,y,a,b])=>w+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="var(--park)"/>`);
-w+='<path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--park)" stroke-width=".55"/><path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--water)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
-for(let i=-6;i<=6;i+=.25){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/>`}
-for(let i=-6;i<=6;i+=1){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/>`}
-w+='<path d="M-6 -.7C-2 -.9 1 -.5 6 -.8" fill="none" stroke="var(--hwy)" stroke-width="6" vector-effect="non-scaling-stroke"/>';
-const scr=document.getElementById('screen');
-scr.insertAdjacentHTML('afterbegin',`<svg viewBox="-2.4 -5 4.8 10.2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w}</svg><div class="ring"></div><div class="you"></div>`);
-[[28,33],[70,30],[76,52],[22,56],[60,66],[38,44]].forEach(([x,y],i)=>scr.insertAdjacentHTML('beforeend',`<span class="pin ${i%2?'sm':''}" style="left:${x}%;top:${y}%;animation-delay:${.2+i*.12}s">${av(...PEOPLE[i])}</span>`));
-scr.insertAdjacentHTML('beforeend',`<div class="pvc"><div class="r"><span class="av">${av(...PEOPLE[0])}</span><div><b>Sofia, 28</b><small>Under 1 km away</small></div></div><div class="tg"><span>Coffee</span><span>Pilates</span><span>Books</span></div></div>`);
-document.getElementById('faces').innerHTML=PEOPLE.slice(0,6).map(p=>`<span>${av(...p)}</span>`).join('');
-const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>8),{passive:true});
+let w='<rect x="-10" y="-10" width="20" height="20" fill="var(--land)"/>';[[1.6,1.2,.7,1.4],[-1.8,-1.4,.6,.45],[-1.2,1.9,.55,.4],[2,-2.2,.4,.35]].forEach(([x,y,a,b])=>w+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="var(--park)"/>`);w+='<path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--park)" stroke-width=".55"/><path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--water)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';for(let i=-6;i<=6;i+=.25){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/>`}for(let i=-6;i<=6;i+=1){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/>`}w+='<path d="M-6 -.7C-2 -.9 1 -.5 6 -.8" fill="none" stroke="var(--hwy)" stroke-width="6" vector-effect="non-scaling-stroke"/>';const scr=document.getElementById('screen');scr.insertAdjacentHTML('afterbegin',`<svg viewBox="-2.4 -5 4.8 10.2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w}</svg><div class="ring"></div><div class="you"></div>`);[[28,33],[70,30],[76,52],[22,56],[60,66],[38,44]].forEach(([x,y],i)=>scr.insertAdjacentHTML('beforeend',`<span class="pin ${i%2?'sm':''}" style="left:${x}%;top:${y}%;animation-delay:${.2+i*.12}s">${av(...PEOPLE[i])}</span>`));scr.insertAdjacentHTML('beforeend',`<div class="pvc"><div class="r"><span class="av">${av(...PEOPLE[0])}</span><div><b>Sofia, 28</b><small>Under 1 km away</small></div></div><div class="tg"><span>Coffee</span><span>Pilates</span><span>Books</span></div></div>`);document.getElementById('faces').innerHTML=PEOPLE.slice(0,6).map(p=>`<span>${av(...p)}</span>`).join('');const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>8),{passive:true});
 }
 </script>
 </body>

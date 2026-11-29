@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hey Girl — Toronto waitlist</title>
+<meta name="description" content="Hey Girl helps women in Toronto meet friends who live nearby. Join the waitlist.">
+<meta property="og:title" content="Hey Girl — your next best friend lives nearby">
+<meta property="og:description" content="A map-first way for women in Toronto to meet friends in their own neighbourhood. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Optional visitor counting for conversion rate (works on GitHub Pages, not inside Claude):
+<script data-goatcounter="https://YOURNAME.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+<style>
+/* VOICE: bright, warm, a friend texting you — never a dating app
+   IDEA: a neighbourhood map with friendly faces popping up around "you"
+   PICTURE: a phone showing the Hey Girl map, with pins of nearby women
+   COLOUR and TYPE: blush ground, magenta accent, deep plum text; Plus Jakarta Sans
+   LAYOUT: hero (copy + phone), how it works, features, privacy, FAQ, final CTA */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF4F7,#1A1016);--card:light-dark(#FFFFFF,#25161F);--card2:light-dark(#FFF0F5,#2D1B26);
+--ink:light-dark(#2E1A26,#F8EAF1);--muted:light-dark(#7C6271,#C4A8B7);--line:light-dark(#F6D8E4,#3B2533);
+--pink:light-dark(#F07AAA,#F48FB8);--soft:light-dark(#FFE0EC,#3B1C2D);--soft-ink:light-dark(#A8175A,#FFB6D2);
+--mag:light-dark(#D81B72,#FF6EAA);--on-mag:light-dark(#FFFFFF,#2A0D1B);
+--land:light-dark(#FCEFEC,#1F151A);--park:light-dark(#DDF0DA,#1E2B22);--water:light-dark(#D4E9F3,#152532);
+--road:light-dark(#FFFFFF,#2F2129);--road2:light-dark(#FAE8E8,#271B21);--hwy:light-dark(#FFD9B8,#4A3127);
+--shadow:0 1px 2px rgb(140 40 90/.07),0 14px 40px rgb(140 40 90/.12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.4vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.hdr.sc{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo svg{width:26px;height:30px}.logo b{color:var(--mag)}
+.nav{display:flex;align-items:center;gap:22px;font-weight:600;font-size:15px}
+.nav a.t{text-decoration:none;color:var(--muted)}.nav a.t:hover{color:var(--ink)}
+@media(max-width:760px){.nav a.t{display:none}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:var(--mag);color:var(--on-mag);font-weight:700;font-size:16px;text-decoration:none;border:0;white-space:nowrap;box-shadow:0 8px 22px color-mix(in srgb,var(--mag) 32%,transparent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px;box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* hero */
+.hero{padding:clamp(32px,6vw,72px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--soft-ink);font-weight:700;font-size:14px;margin-bottom:20px}
+.kick svg.i{width:18px;height:18px}
+.hero h1 em{font-style:normal;color:var(--mag)}
+.lead{font-size:clamp(18px,2vw,20px);color:var(--muted);margin:20px 0 28px;max-width:34em}
+.small{font-size:14px;color:var(--muted);margin-top:16px;display:flex;gap:8px;align-items:center}
+.small svg.i{width:18px;height:18px;color:var(--mag)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:2}}
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px;padding-bottom:28px}
+.blob{position:absolute;inset:6% 4%;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--pink) 55%,transparent),transparent 60%),radial-gradient(circle at 75% 70%,color-mix(in srgb,var(--mag) 35%,transparent),transparent 62%)}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/19;border-radius:44px;background:#2A1621;padding:11px;box-shadow:0 30px 70px rgb(120 30 70/.28),inset 0 0 0 2px #4a2a3a}
+.screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--land)}
+.screen>svg{position:absolute;inset:0;width:100%;height:100%}
+.notch{position:absolute;z-index:3;top:9px;left:50%;transform:translateX(-50%);width:86px;height:24px;border-radius:14px;background:#2A1621}
+.sbar{position:absolute;z-index:2;top:40px;left:12px;right:12px;display:flex;gap:6px}
+.sbar span{flex:1;height:34px;border-radius:999px;background:var(--card);box-shadow:0 2px 8px rgb(0 0 0/.08);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:12px;font-weight:700;color:var(--ink)}
+.sbar span svg.i{width:15px;height:15px;color:var(--mag)}
+.sbar span.k{flex:none;width:auto;background:var(--mag);color:var(--on-mag);padding:0 12px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:3px solid var(--card);overflow:hidden;box-shadow:0 6px 14px rgb(120 30 70/.25);animation:pop .5s backwards}
+.pin svg{width:100%;height:100%;display:block}
+.pin.sm{width:36px;height:36px}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.you{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--mag);border:3px solid var(--card);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--mag) 45%,transparent)}70%{box-shadow:0 0 0 18px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ring{position:absolute;left:50%;top:50%;width:76%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px dashed var(--mag);background:color-mix(in srgb,var(--pink) 12%,transparent)}
+.pvc{position:absolute;z-index:2;left:10px;right:10px;bottom:12px;padding:12px;border-radius:20px;background:var(--card);box-shadow:0 10px 24px rgb(120 30 70/.18);display:grid;gap:8px}
+.pvc .r{display:flex;gap:10px;align-items:center}
+.pvc .av{width:42px;height:42px;border-radius:50%;overflow:hidden;flex:none}
+.pvc .av svg{width:100%;height:100%;display:block}
+.pvc b{font-size:14px;display:block}.pvc small{font-size:12px;color:var(--muted)}
+.pvc .tg{display:flex;gap:4px;flex-wrap:wrap}
+.pvc .tg span{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--soft-ink)}
+.bubble{position:absolute;z-index:3;padding:10px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);font-size:14px;font-weight:700;white-space:nowrap}
+.bubble.a{left:-4%;top:22%;border-bottom-left-radius:6px}
+.bubble.b{right:-6%;top:46%;border-bottom-right-radius:6px;background:var(--mag);color:var(--on-mag)}
+@media(max-width:480px){.bubble.a{left:0}.bubble.b{right:0}}
+.demo-note{position:absolute;bottom:-14px;font-size:13px;color:var(--muted)}
+/* sections */
+section.band{padding:clamp(56px,8vw,104px) 0}
+.alt{background:var(--card)}
+.sh{max-width:680px;margin-bottom:clamp(28px,4vw,48px)}
+.sh p{color:var(--muted);margin-top:14px;font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.step{padding:28px;border-radius:28px;background:var(--bg);display:grid;gap:12px;align-content:start}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--mag);color:var(--on-mag);font-weight:800;font-size:18px}
+.step p{color:var(--muted)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.feat{padding:28px;border-radius:28px;background:var(--card);box-shadow:var(--shadow);display:grid;gap:12px;align-content:start}
+.feat .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--mag)}
+.feat p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:600}
+.chips span.on{background:var(--soft);border-color:transparent;color:var(--soft-ink)}
+@media(max-width:860px){.steps,.feats{grid-template-columns:minmax(0,1fr)}}
+.priv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.plist{display:grid;gap:14px}
+.pi{display:flex;gap:16px;padding:18px 20px;border-radius:22px;background:var(--bg);align-items:flex-start}
+.pi svg.i{color:var(--mag);margin-top:2px}
+.pi p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.priv{grid-template-columns:minmax(0,1fr)}}
+.faq{display:grid;gap:12px;max-width:820px}
+details{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:4px 24px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;color:var(--mag);font-weight:600;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--muted)}
+.final{text-align:center}
+.final .box{padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px);border-radius:40px;background:var(--mag);color:var(--on-mag);display:grid;gap:18px;justify-items:center;position:relative;overflow:hidden}
+.final .box p{max-width:560px;opacity:.92;font-size:18px}
+.final .btn{background:var(--on-mag);color:var(--mag);box-shadow:none}
+.faces{display:flex;justify-content:center;margin-bottom:6px}
+.faces span{width:52px;height:52px;border-radius:50%;overflow:hidden;border:3px solid var(--mag);margin-left:-12px}
+.faces span:first-child{margin-left:0}.faces svg{width:100%;height:100%;display:block}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.toast{position:fixed;z-index:50;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;box-shadow:var(--shadow);max-width:90vw}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hdr" id="hdr"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Hey Girl home"><svg viewBox="0 0 28 32" aria-hidden="true"><path d="M14 31s-11-9.6-11-17.5a11 11 0 0 1 22 0C25 21.4 14 31 14 31z" fill="var(--mag)"/><circle cx="11" cy="13.5" r="4.4" fill="none" stroke="var(--card)" stroke-width="2"/><circle cx="17" cy="13.5" r="4.4" fill="none" stroke="var(--card)" stroke-width="2"/></svg><span>Hey <b>Girl</b></span></a>
+ <nav class="nav" aria-label="Page"><a class="t" href="#how">How it works</a><a class="t" href="#safety">Safety</a><a class="t" href="#faq">FAQ</a><a class="btn sm cta" href="#">Join waitlist</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="kick"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Launching in Toronto</span>
+  <h1>Hey girl, your next best friend <em>lives nearby.</em></h1>
+  <p class="lead">Hey Girl is a map-first way for women to meet friends in their own neighbourhood. Find someone a short walk away who loves the same things you do, then grab a coffee, a walk or a Pilates class together.</p>
+  <div class="btns"><a class="btn cta" href="#">Join the Toronto waitlist</a><a class="btn ghost demo" href="#">Try the demo</a></div>
+  <p class="small"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.6 7 9 4-1.4 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>For women 18+. Free to join. Your exact location is never shown.</p>
+ </div>
+ <div class="stage" aria-label="Preview of the Hey Girl map">
+  <div class="blob"></div>
+  <div class="phone"><div class="screen" id="screen"><div class="notch"></div>
+   <div class="sbar"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Yonge &amp; Sheppard</span><span class="k">3 km</span></div>
+  </div></div>
+  <div class="bubble a">Walk this Sunday?</div>
+  <div class="bubble b">Yes! Coffee after?</div>
+  <p class="demo-note">Illustration with fictional people</p>
+ </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+ <div class="sh"><h2>Friendship that fits into your week</h2><p>Most friendships fade because of distance, not chemistry. Hey Girl starts with who's close by, so plans actually happen.</p></div>
+ <div class="steps">
+  <div class="step"><span class="n">1</span><h3>Pick your neighbourhood</h3><p>Tell us roughly where you live, what you love and what kind of friend you're after. No location tracking needed.</p></div>
+  <div class="step"><span class="n">2</span><h3>See who's nearby</h3><p>Browse women on a map within 1, 3 or 5 km. Shared interests are highlighted so you know what to talk about.</p></div>
+  <div class="step"><span class="n">3</span><h3>Say hey</h3><p>Send a friendly message. She can accept, ignore or block. Then meet up somewhere public, close to both of you.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <div class="sh"><h2>Built for everyday friends, not dates</h2><p>No swiping, no event marketplaces. Just women nearby who want the same thing you do.</p></div>
+ <div class="feats">
+  <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><h3>A map of your neighbourhood</h3><p>See friendly faces within walking distance, with approximate distances like “about 2 km away”.</p></div>
+  <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span><h3>Shared interests, front and centre</h3><p>Instantly spot what you have in common.</p><div class="chips"><span class="on">Coffee</span><span class="on">Pilates</span><span>Books</span><span class="on">Walking</span><span>Museums</span><span>Language exchange</span></div></div>
+  <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span><h3>Say what you're looking for</h3><p>Casual coffee, a walking buddy, a gym partner, weekend adventures or a forever friend.</p></div>
+  <div class="feat"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5h16v10.5H9l-5 4z"/></svg></span><h3>Messages on your terms</h3><p>New messages arrive as requests. Accept the ones you like and quietly ignore the rest.</p></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="safety"><div class="wrap priv">
+ <div class="sh" style="margin:0"><h2>Close enough to meet, never too close for comfort</h2><p>Safety is the starting point, not a feature we added later.</p></div>
+ <div class="plist">
+  <div class="pi"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><h3>No addresses, ever</h3><p>Your marker sits at a random spot in your neighbourhood, never at your home.</p></div></div>
+  <div class="pi"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/></svg><div><h3>Rounded distances</h3><p>Others see “about 2 km away”, never a precise distance.</p></div></div>
+  <div class="pi"><svg class="i" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><div><h3>Hide with one tap</h3><p>Disappear from the map anytime and keep chatting with your connections.</p></div></div>
+  <div class="pi"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m6.5 6.5 11 11"/></svg><div><h3>Block and report everywhere</h3><p>From any profile, chat or request. Every report gets reviewed.</p></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+ <div class="sh"><h2>Questions</h2></div>
+ <div class="faq">
+  <details><summary>Is this a dating app?</summary><p>No. Hey Girl is only for friendship between women. There's no swiping and no matching on looks.</p></details>
+  <details><summary>Who can join?</summary><p>Women aged 18 and over. We're starting in Toronto and will open more cities as the community grows.</p></details>
+  <details><summary>When does it launch?</summary><p>We'll open neighbourhood by neighbourhood once enough women have joined the waitlist there. Waitlist members get in first.</p></details>
+  <details><summary>Is it free?</summary><p>Yes, joining and messaging will be free. We may add an optional membership with extras later, and the waitlist form asks what you'd find worth it.</p></details>
+  <details><summary>What do you do with my waitlist info?</summary><p>We only use it to plan the launch and to email you when Hey Girl opens near you. We never sell it, and you can ask us to delete it anytime.</p></details>
+ </div>
+</div></section>
+
+<section class="band final"><div class="wrap"><div class="box">
+ <div class="faces" id="faces"></div>
+ <h2>Be one of the first in your neighbourhood</h2>
+ <p>Join the waitlist in about two minutes. The more women who join near you, the sooner Hey Girl opens there.</p>
+ <a class="btn cta" href="#">Join the Toronto waitlist</a>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hey Girl · Toronto, Canada</span><span>Friendship, closer to home.</span></div></footer>
+
+<script>
+{
+/* ===== EDIT THESE TWO LINKS ===== */
+const FORM_URL='https://forms.gle/i2PhA2Znr95F58rZ8';                       // your Google Form share link
+const DEMO_URL='https://claude.ai/artifact/HrcH4gGGPkYJjRtX3Xdcoe';   // the clickable prototype
+
+const formReady=!FORM_URL.includes('REPLACE_ME');
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2800)};
+document.querySelectorAll('a.cta').forEach(a=>{a.href=formReady?FORM_URL:'#';if(formReady){a.target='_blank';a.rel='noopener'}else a.addEventListener('click',e=>{e.preventDefault();toast('The waitlist form opens very soon.')})});
+document.querySelectorAll('a.demo').forEach(a=>{a.href=DEMO_URL;a.target='_blank';a.rel='noopener'});
+
+const BG=['#FBDDE7','#F1DCCB','#E5DDF0','#D6E3EA','#F2E6C7','#EBD8D1'],SKIN=['#F3D3B8','#E7B996','#C98E66','#A86C46','#7A4A2E','#5A3622'],
+ HAIR=['#2B1E17','#4A3022','#7A5236','#B98A55','#1D1A19','#8C3B2A'],SHIRT=['#E8679A','#C98C6B','#5B6F8C','#F2B450','#9A6FB0','#B42A6C'];
+function av([b,s,h,t],st){const H=HAIR[h],S=SKIN[s],c=(p,r)=>p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${H}"/>`).join('');
+ const back={long:`<path d="M18.5 31C17 15 26 10.5 32 10.5S47 15 45.5 31L48 52H16Z" fill="${H}"/>`,wavy:`<path d="M18 30C16 14 26 10.5 32 10.5S48 14 46 30c2 6 0 12 3 20H15c3-8 1-14 3-20Z" fill="${H}"/>`,bob:`<path d="M19 31C18 16 26 11 32 11s14 5 13 20l1 9H18Z" fill="${H}"/>`,bun:`<circle cx="32" cy="11.5" r="6.5" fill="${H}"/>`,curly:c([[20,24],[22,16],[28,11.5],[36,11.5],[42,16],[44,24],[45.5,32],[18.5,32],[20,39],[44,39]],6.8),pixie:''}[st];
+ const front=st==='curly'?c([[25,18],[32,15.5],[39,18]],5.4):`<path d="M20.5 29C20 17.5 26 13.5 32 13.5s12.5 4 11.5 15.5c-2.5-5.5-6.5-8.5-11-9-4.5 1.5-9 4-12 9Z" fill="${H}"/>`;
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${BG[b]}"/>${back}<path d="M11 66c1.5-11.5 9.5-17 21-17s19.5 5.5 21 17Z" fill="${SHIRT[t]}"/><path d="M28 39h8v9.5c-1.2 1.8-6.8 1.8-8 0Z" fill="${S}"/><ellipse cx="32" cy="29" rx="11" ry="12.5" fill="${S}"/>${front}</svg>`}
+const PEOPLE=[[[0,1,1,1],'wavy'],[[2,0,4,2],'bob'],[[1,2,0,3],'long'],[[5,2,0,5],'wavy'],[[3,0,3,0],'bun'],[[5,4,0,0],'curly'],[[4,1,3,4],'long'],[[0,3,0,1],'pixie']];
+
+/* little illustrated map, km units, fictional */
+let w='<rect x="-10" y="-10" width="20" height="20" fill="var(--land)"/>';
+[[1.6,1.2,.7,1.4],[-1.8,-1.4,.6,.45],[-1.2,1.9,.55,.4],[2,-2.2,.4,.35]].forEach(([x,y,a,b])=>w+=`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="var(--park)"/>`);
+w+='<path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--park)" stroke-width=".55"/><path d="M3.2 -6C2.2 -2 3 0 2.4 2S3.2 4 2.8 6" fill="none" stroke="var(--water)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>';
+for(let i=-6;i<=6;i+=.25){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road2)" stroke-width="1" vector-effect="non-scaling-stroke"/>`}
+for(let i=-6;i<=6;i+=1){w+=`<line x1="${i}" y1="-6" x2="${i}" y2="6" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/><line x1="-6" y1="${i}" x2="6" y2="${i}" stroke="var(--road)" stroke-width="${i?3:5}" vector-effect="non-scaling-stroke"/>`}
+w+='<path d="M-6 -.7C-2 -.9 1 -.5 6 -.8" fill="none" stroke="var(--hwy)" stroke-width="6" vector-effect="non-scaling-stroke"/>';
+const scr=document.getElementById('screen');
+scr.insertAdjacentHTML('afterbegin',`<svg viewBox="-2.4 -5 4.8 10.2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w}</svg><div class="ring"></div><div class="you"></div>`);
+[[28,33],[70,30],[76,52],[22,56],[60,66],[38,44]].forEach(([x,y],i)=>scr.insertAdjacentHTML('beforeend',`<span class="pin ${i%2?'sm':''}" style="left:${x}%;top:${y}%;animation-delay:${.2+i*.12}s">${av(...PEOPLE[i])}</span>`));
+scr.insertAdjacentHTML('beforeend',`<div class="pvc"><div class="r"><span class="av">${av(...PEOPLE[0])}</span><div><b>Sofia, 28</b><small>Under 1 km away</small></div></div><div class="tg"><span>Coffee</span><span>Pilates</span><span>Books</span></div></div>`);
+document.getElementById('faces').innerHTML=PEOPLE.slice(0,6).map(p=>`<span>${av(...p)}</span>`).join('');
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>8),{passive:true});
+}
+</script>
+</body>
+</html>
